@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use KerrLux, please cite the software or the preprint listed in the README."
+title: "KerrLux"
+type: software
+authors:
+  - family-names: "Chu"
+    given-names: "Tongfei"
+  - family-names: "Zhang"
+    given-names: "Guohao"
+repository-code: "https://github.com/chutongfei/BLACKHOLE"
+license: MIT

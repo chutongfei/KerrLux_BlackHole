@@ -1,0 +1,385 @@
+[defaults]
+mass_solar = 6.5e9
+spin = 0.64
+horizon_epsilon = 0.0008
+disk_orbit_sense = 1
+accretion_rate_edd = 0.02
+temp_mode = "visual_kelvin"
+temp_peak_kelvin = 2250.0
+returning_rad_frac = 0.13
+chromosphere_mix = 0.075
+extinction_slope = 1.80
+nir_band_mix = 0.16
+r_in_rg = 0.0
+r_out_rg = 88.0
+r_scale_rg = 24.0
+core_h_over_r = 0.0032
+wind_h_over_r = 0.025
+disk_flare_index = 1.08
+optical_depth_tau0 = 4.20
+surface_density_slope = 1.42
+plunge_emission_frac = 0.0
+turbulence_contrast = 0.92
+zonal_strength = 2.75
+kepler_winding_time = 145.0
+fbm_octaves = 8
+hotspot_enable = false
+hotspot_coords_rg_deg = [4.8, 125.0, 0.85]
+hotspot_temp_boost = 1.95
+camera_r_rg = 64.0
+camera_inclination_deg = 80.0
+camera_azimuth_deg = 0.0
+camera_roll_deg = -14.5
+camera_fov_deg = 36.0
+camera_pan_xy = [0.0, 0.0]
+observer_beta_vec = [0.0, 0.0, 0.0]
+doppler_beaming_power = 4.0
+spectral_shift_power = 1.0
+starmap_hdr_path = ""
+starmap_euler_deg = [18.0, -28.0, 12.0]
+star_exposure_scale = 1.35
+star_density_scale = 1.15
+star_color_diversity = 1.15
+galactic_band_scale = 0.0
+lens_target_type = "bright_star"
+lens_target_offset_deg = [0.08, 0.04]
+lens_target_radius_deg = 0.014
+lens_target_flux = 3.20
+lens_target_kelvin = 12000.0
+resolution = [7680, 4320]
+gpu_devices = [0, 1]
+spp_min_max = [16, 256]
+escape_radius_rg = 320.0
+aperture_type = "hexagonal"
+airy_psf_mix = 0.028
+auto_exposure = true
+exposure_ev = 0.0
+tonemap_operator = "filmic_chroma"
+toe_power = 1.13
+chroma_gamma = 1.26
+highlight_whiten = 0.60
+integrator_precision = "mixed"
+
+# 01: 旗舰刀锋特写（保持 v4 自动化门禁兼容）— 34 r_g 黄金偏心构图 + 烈焰薄盘 + 四级彩星与局部星云丝
+[[shots]]
+id = "01_reference_closeup_maelstrom"
+spin = 0.64
+r_scale_rg = 26.0
+camera_r_rg = 34.0
+camera_inclination_deg = 82.8
+camera_roll_deg = -15.5
+camera_fov_deg = 35.0
+camera_pan_xy = [-0.085, -0.025]
+temp_peak_kelvin = 2220.0
+chromosphere_mix = 0.30
+chroma_gamma = 1.02
+zonal_strength = 3.05
+galactic_band_scale = 0.0
+
+# 02: 极端自旋 D 形阴影 · 39.5 r_g · 亮化暗部与 2.8 r_g 盘内缘
+[[shots]]
+id = "02_extreme_kerr_d_shadow_closeup"
+spin = 0.99
+r_scale_rg = 29.0
+camera_r_rg = 39.5
+camera_inclination_deg = 75.5
+camera_azimuth_deg = 24.0
+camera_roll_deg = -12.0
+camera_fov_deg = 38.0
+camera_pan_xy = [-0.025, 0.0]
+temp_peak_kelvin = 2400.0
+zonal_strength = 2.9
+starmap_euler_deg = [-22.0, 31.0, -18.0]
+exposure_ev = 1.0
+r_in_rg = 2.8
+returning_rad_frac = 0.25
+toe_power = 0.95
+
+# 03: 近赤道日食级尘埃切割 (88.5°) — 前景黑红冷尘埃暗带横贯黑洞中央，上下对称引力透镜光翼
+[[shots]]
+id = "03_equatorial_razor_dust_eclipse"
+spin = 0.56
+r_scale_rg = 25.0
+camera_r_rg = 36.0
+camera_inclination_deg = 88.5
+camera_azimuth_deg = 342.0
+camera_roll_deg = 5.5
+camera_fov_deg = 35.0
+temp_peak_kelvin = 2240.0
+extinction_slope = 1.98
+zonal_strength = 3.10
+starmap_euler_deg = [34.0, -16.0, 28.0]
+
+# 04: 史瓦西光子球暗隙 · 45 r_g · 67.5°
+[[shots]]
+id = "04_schwarzschild_photon_gap_midfield"
+spin = 0.0
+r_out_rg = 76.0
+r_scale_rg = 20.5
+camera_r_rg = 45.0
+camera_inclination_deg = 67.5
+camera_azimuth_deg = 35.0
+camera_roll_deg = -5.0
+camera_fov_deg = 36.0
+temp_peak_kelvin = 2320.0
+lens_target_offset_deg = [0.02, -0.01]
+lens_target_flux = 4.60
+starmap_euler_deg = [12.0, 24.0, -30.0]
+
+# 05: 逆行盘巨型暗腔 · 49 r_g
+[[shots]]
+id = "05_retrograde_giant_cavity_right_wing"
+spin = 0.88
+disk_orbit_sense = -1
+r_out_rg = 82.0
+r_scale_rg = 22.0
+camera_r_rg = 49.0
+camera_inclination_deg = 66.0
+camera_azimuth_deg = 318.0
+camera_roll_deg = 15.0
+camera_fov_deg = 37.0
+temp_peak_kelvin = 2360.0
+lens_target_type = "bright_star"
+lens_target_offset_deg = [-0.06, 0.04]
+lens_target_flux = 5.20
+lens_target_kelvin = 15000.0
+starmap_euler_deg = [-35.0, -19.0, 40.0]
+
+# 06: 多普勒冷蓝白与深红 · 42 r_g · 热盘峰值 5000 K
+[[shots]]
+id = "06_doppler_sapphire_to_crimson_split"
+spin = 0.78
+r_out_rg = 76.0
+r_scale_rg = 20.0
+camera_r_rg = 42.0
+camera_inclination_deg = 80.5
+camera_azimuth_deg = 52.0
+camera_roll_deg = -23.0
+camera_fov_deg = 36.0
+temp_peak_kelvin = 5000.0
+spectral_shift_power = 1.28
+highlight_whiten = 0.1
+chroma_gamma = 1.22
+starmap_euler_deg = [28.0, 36.0, -14.0]
+
+# 07: 半透明等离子体嵌套子环 · 52 r_g · 59°
+[[shots]]
+id = "07_optically_thin_nested_subrings"
+spin = 0.82
+r_out_rg = 72.0
+r_scale_rg = 19.5
+camera_r_rg = 52.0
+camera_inclination_deg = 59.0
+camera_azimuth_deg = 296.0
+camera_roll_deg = 24.0
+camera_fov_deg = 36.0
+optical_depth_tau0 = 1.05
+wind_h_over_r = 0.011
+temp_peak_kelvin = 2420.0
+star_exposure_scale = 1.45
+lens_target_type = "twin_quasar"
+lens_target_offset_deg = [0.07, 0.05]
+lens_target_radius_deg = 0.024
+lens_target_flux = 5.80
+spp_min_max = [32, 384]
+starmap_euler_deg = [-16.0, 44.0, 22.0]
+
+# 08: 磁重联耀斑的多重透镜回声 · 39.5 r_g
+[[shots]]
+id = "08_magnetic_flare_lensed_echoes"
+spin = 0.70
+r_out_rg = 76.0
+r_scale_rg = 20.5
+camera_r_rg = 39.5
+camera_inclination_deg = 72.0
+camera_azimuth_deg = 18.0
+camera_roll_deg = -8.5
+camera_fov_deg = 38.0
+hotspot_enable = true
+hotspot_coords_rg_deg = [4.6, 132.0, 0.82]
+hotspot_temp_boost = 2.15
+temp_peak_kelvin = 2210.0
+starmap_euler_deg = [46.0, -24.0, -12.0]
+
+# 09: 0.42c 相对论近距飞掠 · 38.5 r_g
+[[shots]]
+id = "09_relativistic_flyby_042c_centered"
+spin = 0.84
+r_out_rg = 74.0
+r_scale_rg = 19.5
+camera_r_rg = 38.5
+camera_inclination_deg = 81.0
+camera_azimuth_deg = 0.0
+camera_roll_deg = -13.0
+camera_fov_deg = 42.0
+observer_beta_vec = [0.0, 0.0, 0.42]
+camera_pan_xy = [0.450936, 0.104107]
+temp_peak_kelvin = 2240.0
+star_density_scale = 1.30
+star_exposure_scale = 1.40
+starmap_euler_deg = [14.0, -20.0, 8.0]
+
+# 10: 星团爱因斯坦弧 · 63 r_g · 40° 视场
+[[shots]]
+id = "10_bullseye_cluster_einstein_ring"
+spin = 0.52
+r_out_rg = 68.0
+r_scale_rg = 17.5
+camera_r_rg = 63.0
+camera_inclination_deg = 78.0
+camera_azimuth_deg = 28.0
+camera_roll_deg = -16.5
+camera_fov_deg = 40.0
+star_exposure_scale = 1.50
+star_density_scale = 1.25
+galactic_band_scale = 0.0
+lens_target_type = "star_cluster"
+lens_target_offset_deg = [0.0, 0.0]
+lens_target_radius_deg = 0.044
+lens_target_flux = 6.80
+lens_target_kelvin = 10500.0
+starmap_euler_deg = [22.0, -14.0, 19.0]
+
+# 11: 双色发射星云薄拱 · 76 r_g
+[[shots]]
+id = "11_warped_nebula_galactic_bridge"
+spin = 0.68
+r_out_rg = 70.0
+r_scale_rg = 18.0
+camera_r_rg = 76.0
+camera_inclination_deg = 74.0
+camera_azimuth_deg = 328.0
+camera_roll_deg = 16.0
+camera_fov_deg = 41.0
+star_exposure_scale = 1.55
+star_density_scale = 1.22
+galactic_band_scale = 0.0
+lens_target_type = "emission_nebula"
+lens_target_offset_deg = [0.05, -0.03]
+lens_target_radius_deg = 0.15
+lens_target_flux = 4.20
+lens_target_kelvin = 13500.0
+starmap_euler_deg = [8.0, -6.0, 18.0]
+
+# 12: 偏轴双源透镜弧 · 58 r_g · 39° 视场
+[[shots]]
+id = "12_offset_twin_quasar_double_arcs"
+spin = 0.76
+r_out_rg = 66.0
+r_scale_rg = 16.5
+camera_r_rg = 58.0
+camera_inclination_deg = 74.5
+camera_azimuth_deg = 48.0
+camera_roll_deg = -26.0
+camera_fov_deg = 39.0
+star_exposure_scale = 1.50
+star_density_scale = 1.25
+galactic_band_scale = 0.0
+lens_target_type = "twin_quasar"
+lens_target_offset_deg = [0.10, -0.05]
+lens_target_radius_deg = 0.032
+lens_target_flux = 8.40
+lens_target_kelvin = 15500.0
+starmap_euler_deg = [-28.0, 15.0, -24.0]
+
+# 13: 低俯角旋涡激波盘 · 44 r_g · 24°
+[[shots]]
+id = "13_vortex_spiral_shocks_topdown"
+spin = 0.7
+r_out_rg = 88.0
+r_scale_rg = 26.0
+camera_r_rg = 44.0
+camera_inclination_deg = 24.0
+camera_azimuth_deg = 305.0
+camera_roll_deg = 0.0
+camera_fov_deg = 38.0
+star_exposure_scale = 1.55
+star_density_scale = 1.32
+galactic_band_scale = 0.0
+lens_target_type = "bright_star"
+lens_target_offset_deg = [-0.03, 0.02]
+lens_target_radius_deg = 0.016
+lens_target_flux = 7.50
+lens_target_kelvin = 8800.0
+starmap_euler_deg = [-14.0, 9.0, -32.0]
+kepler_winding_time = 110.0
+zonal_strength = 2.2
+temp_peak_kelvin = 2420.0
+
+# 14: 恒星级黑洞冷蓝白与暖金盘 · 61 r_g
+[[shots]]
+id = "14_xray_binary_blue_amber_lensing"
+mass_solar = 14.8
+spin = 0.86
+r_out_rg = 68.0
+r_scale_rg = 17.5
+camera_r_rg = 61.0
+camera_inclination_deg = 68.0
+camera_azimuth_deg = 66.0
+camera_roll_deg = 19.5
+camera_fov_deg = 39.0
+temp_peak_kelvin = 5650.0
+spectral_shift_power = 1.16
+highlight_whiten = 0.13
+chroma_gamma = 1.16
+star_exposure_scale = 1.45
+lens_target_type = "bright_star"
+lens_target_offset_deg = [-0.04, 0.03]
+lens_target_radius_deg = 0.03
+lens_target_flux = 24.0
+lens_target_kelvin = 4600.0
+starmap_euler_deg = [32.0, -18.0, 26.0]
+
+# 15: 低温红盘与冰蓝透镜弧 · 72 r_g · 星团 16500 K
+[[shots]]
+id = "15_volcanic_ruby_torus_distant_lens"
+spin = 0.58
+r_out_rg = 70.0
+r_scale_rg = 18.5
+camera_r_rg = 72.0
+camera_inclination_deg = 86.2
+camera_azimuth_deg = 338.0
+camera_roll_deg = 11.0
+camera_fov_deg = 42.0
+wind_h_over_r = 0.029
+temp_peak_kelvin = 1980.0
+chromosphere_mix = 0.095
+extinction_slope = 2.02
+star_exposure_scale = 1.55
+galactic_band_scale = 0.0
+lens_target_type = "star_cluster"
+lens_target_offset_deg = [0.04, 0.02]
+lens_target_radius_deg = 0.048
+lens_target_flux = 8.6
+lens_target_kelvin = 16500.0
+starmap_euler_deg = [16.0, 12.0, -22.0]
+
+# 16: 透镜弧与衍射星芒封面 · 74 r_g · 40° 视场
+[[shots]]
+id = "16_grand_wide_diffraction_masterpiece"
+spin = 0.66
+r_out_rg = 70.0
+r_scale_rg = 18.0
+camera_r_rg = 74.0
+camera_inclination_deg = 77.5
+camera_azimuth_deg = 15.0
+camera_roll_deg = -18.0
+camera_fov_deg = 40.0
+temp_peak_kelvin = 2260.0
+returning_rad_frac = 0.14
+chromosphere_mix = 0.082
+zonal_strength = 2.95
+kepler_winding_time = 150.0
+fbm_octaves = 9
+star_exposure_scale = 1.55
+star_density_scale = 1.28
+galactic_band_scale = 0.0
+lens_target_type = "star_cluster"
+lens_target_offset_deg = [0.015, -0.01]
+lens_target_radius_deg = 0.038
+lens_target_flux = 7.80
+lens_target_kelvin = 11000.0
+spp_min_max = [32, 384]
+aperture_type = "newtonian_4vane"
+airy_psf_mix = 0.036
+starmap_euler_deg = [10.0, -9.0, 15.0]
