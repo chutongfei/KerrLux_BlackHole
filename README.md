@@ -4,9 +4,9 @@
 
 ![KerrLux flagship render showing a bright accretion flow and the black hole shadow](docs/gallery/flagship.jpg)
 
-*Shot 01, the close-up used in Figure 1 of the preprint. This preview is downsampled from the native 8K render.*
+*Shot 01 of the current atlas, downsampled from the native 8K render.*
 
-KerrLux traces light through the spacetime of a rotating black hole and renders the result on one or two CUDA GPUs. Its 1,613 lines of core code combine relativistic ray tracing, a two-layer radiative model of the disk, spectral color integration, and aperture diffraction.
+KerrLux traces light through a rotating black hole's spacetime on one or two CUDA GPUs. The current renderer combines compensated geodesic integration, a pressure-supported accretion flow through the ISCO, returning radiation, thermal spectra, and aperture diffraction in 1,649 lines of core source.
 
 [Quick start](#quick-start) · [Gallery](#gallery) · [Physics and conventions](PHYSICS.md) · [Citation](#citation)
 
@@ -16,7 +16,7 @@ Build on Linux with Python 3.11+, CUDA 11.8, G++ 11, `pkg-config`, and the OpenE
 
 ```bash
 ./build.sh
-python3 render.py --batch configs/suite_16.toml \
+python3 render.py --batch configs/suite_16_clean_8k.toml \
   --only 01_reference_closeup_maelstrom \
   --set 'gpu_devices=[0]' \
   --set 'resolution=[960,540]' \
@@ -24,46 +24,49 @@ python3 render.py --batch configs/suite_16.toml \
   --output-dir output/preview
 ```
 
-The preview uses a procedural sky and writes PNG, JPEG, and linear RGB OpenEXR files. The code can also read an external linear RGB EXR sky through `starmap_hdr_path`.
+FFmpeg is required for the batch color audit, including the preview above. The preview uses a procedural sky and writes a 16-bit PNG, a JPEG, a linear RGB OpenEXR, and a JSON audit. Set `starmap_hdr_path` to use an external linear RGB EXR sky.
 
-For the full 16-shot, 7680 × 4320 atlas, install FFmpeg for the reference image audit and run the batch below. The suite uses GPUs 0 and 1 by default. For a single GPU, append `--set 'gpu_devices=[0]'`.
+The 16-shot atlas renders at 7680 × 4320 and uses GPUs 0 and 1 by default. For one GPU, append `--set 'gpu_devices=[0]'`.
 
 ```bash
-python3 -u render.py --batch configs/suite_16.toml \
-  --output-dir output/suite_16_v5_8k --resume
+python3 -u render.py --batch configs/suite_16_clean_8k.toml \
+  --output-dir output/suite_16_clean_8k --resume
 ```
 
-The first native 8K shot must pass its audit before the batch renders later shots. The batch records per-shot parameters and statistics in `manifest.json`. To run the analytical checks separately, use `python3 render.py --physics-test --set 'gpu_devices=[0]'`.
+Each batch shot must pass the color audit before the renderer commits its output files and records the resolved settings, renderer hash, sample counts, and timings in `manifest.json`. The repository also includes the [2K supplements](configs/supp_2k_clean.toml), [1080p ablations](configs/ablation_1080p_clean.toml), and [1080p parameter sweeps](configs/sweeps_1080p_clean.toml).
+
+Run `python3 render.py --self-test` to check the physics and compare one- and two-GPU rendering. On a single GPU, run `python3 render.py --physics-test --set 'gpu_devices=[0]'`.
 
 ## Gallery
 
 | Extreme Kerr shadow | Nested photon subrings | Stellar-mass X-ray binary |
 | :---: | :---: | :---: |
 | ![Extreme Kerr D-shaped shadow close-up](docs/gallery/extreme-kerr.jpg) | ![Accretion flow and nested lensed subrings](docs/gallery/photon-subrings.jpg) | ![Blue and amber accretion flow around a stellar-mass black hole](docs/gallery/xray-binary.jpg) |
-| Shot 02, spin $a_* = 0.99$ | Shot 07, optically thin disk | Shot 14, blue–amber lensing |
+| Shot 02, extreme spin | Shot 07, optically thin disk | Shot 14, stellar-mass black hole |
 
 ## How it renders
 
-- **Ray tracing.** Backward null geodesics in Cartesian Kerr–Schild coordinates use mixed-precision integration and retry difficult rays in FP64. Horizon-bound rays can be pruned with a Bernstein-polynomial test.
-- **Light and color.** A thin, relativistic disk core is coupled to a parameterized wind and dust model. An 11-node Planck-spectrum quadrature maps the emission to CIE 1931 color.
+- **Ray tracing.** The renderer integrates backward null geodesics in outgoing Cartesian Kerr–Schild coordinates and accumulates coordinate time. It uses a bounded analytic jump in the exterior when its error checks pass, continues with compensated RK4 otherwise, and retries unresolved paths in FP64.
+- **Disk and color.** The disk model joins a transonic pressure solution around the ISCO to the outer circular disk and computes returning radiation between circular annuli. Thin-core frequency shifts use conserved photon quantities near the horizon. The wind and outer emissivity use parameterized models. Thermal spectra are mapped to CIE 1931 color.
 - **Optics and scheduling.** A cuFFT Fraunhofer diffraction pass models the aperture. GPUs stream 32 × 32 pixel tiles, and the pixel sampling sequence does not depend on GPU scheduling.
 
 | Source | Role |
 |---|---|
 | [`kerr.cu`](kerr.cu) | Geodesic integration, radiative transfer, tile scheduling, and diffraction |
+| [`kerrlux_certified.hpp`](kerrlux_certified.hpp) | Exterior step, transonic flow, returning radiation, and critical-subring diagnostics |
 | [`image_io.cpp`](image_io.cpp) | Exposure, tone mapping, and EXR, PNG, and JPEG output |
 | [`render.py`](render.py) | Settings validation, image rendering, and resumable batches |
 
-## Results reported in the preprint
+## Server validation
 
-| Experiment | Reported result |
+| Experiment | Measured result |
 |---|---:|
-| Native 8K production suite | 16 shots, 48.83 billion rays, 0 unresolved rays |
-| Maximum normalized Hamiltonian drift on 10,000 strong-field rays | 2.9181 × 10⁻⁶ |
+| Native 8K production suite | 16 shots, 49.45 billion samples, 39.03 billion independent geodesics, 0 unresolved |
+| Maximum normalized Hamiltonian residual on 10,000 strong-field rays | 2.8540462 × 10⁻⁶ |
 | Finite-distance Schwarzschild shadow angle, at 500 gravitational radii | 0.001465% relative error |
-| 8K diffraction pass | 1,086 MiB peak device memory |
+| 4K one- versus two-GPU CUDA benchmark | 22.252 s versus 8.616 s, RGB RMSE 0 |
 
-These measurements describe the preprint’s experiments on RTX A6000 hardware. See [PHYSICS.md](PHYSICS.md) for coordinate conventions and modeling assumptions.
+The server run completed 46 renders on RTX A6000 hardware across the atlas, supplements, ablations, and sweeps. See [PHYSICS.md](PHYSICS.md) for conventions and model scope.
 
 ## Citation
 
