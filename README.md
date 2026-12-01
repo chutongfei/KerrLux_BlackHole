@@ -16,7 +16,7 @@ Build on Linux with Python 3.11+, CUDA 11.8, G++ 11, `pkg-config`, and the OpenE
 
 ```bash
 ./build.sh
-python3 render.py --batch configs/suite_16_clean_8k.toml \
+python3 render.py --batch configs/suite_16.toml \
   --only 01_reference_closeup_maelstrom \
   --set 'gpu_devices=[0]' \
   --set 'resolution=[960,540]' \
@@ -29,7 +29,7 @@ FFmpeg is required for the batch color audit, including the preview above. The p
 The 16-shot atlas renders at 7680 × 4320 and uses GPUs 0 and 1 by default. For one GPU, append `--set 'gpu_devices=[0]'`.
 
 ```bash
-python3 -u render.py --batch configs/suite_16_clean_8k.toml \
+python3 -u render.py --batch configs/suite_16.toml \
   --output-dir output/suite_16_clean_8k --resume
 ```
 
